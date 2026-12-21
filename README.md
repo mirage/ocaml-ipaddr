@@ -60,5 +60,5 @@ request.
 
 - Issues: <https://github.com/mirage/ocaml-ipaddr/issues>
 - E-mail: <mirageos-devel@lists.xenproject.org>
-- API Documentation: <http://docs.mirage.io/ipaddr/>
+- API Documentation: <https://mirage.github.io/ocaml-ipaddr/>
 - Discussion: <https://discuss.ocaml.org> with the `mirageos` tag.
