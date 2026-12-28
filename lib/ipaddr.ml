@@ -411,7 +411,7 @@ module V4 = struct
       else
         let start = network cidr in
         let stop = broadcast cidr in
-        let steps = Int32.add (hostmask cidr) 1l >|> n - sz in
+        let steps = Int32.succ (hostmask (make n start)) in
         fun () -> iter_seq start stop steps
   end
 
@@ -1087,6 +1087,7 @@ module V6 = struct
                 Seq.Cons (prefix, fun () -> iter_seq start_succ stop steps)
       in
       if sz > n || n > 128 then fun () -> Seq.Nil
+      else if sz = n then Seq.return (prefix cidr)
       else
         let start = network cidr in
         let stop = last cidr in
